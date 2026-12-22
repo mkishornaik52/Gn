@@ -1,0 +1,17 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet workload install android
+      - run: dotnet publish YtSaver.csproj -c Release -p:AcceptAndroidSDKLicenses=True -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YtSaver-apk
+          path: out/*-Signed.apk
+          if-no-files-found: error
